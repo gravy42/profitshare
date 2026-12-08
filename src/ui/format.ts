@@ -11,3 +11,6 @@ export const PAY_LABEL: Record<'cash' | 'deferred' | 'points', string> = {
   deferred: 'deferred',
   points: 'points',
 };
+
+/** A size in megabytes, to one place. */
+export const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;

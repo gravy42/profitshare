@@ -4,6 +4,10 @@ ProfitShare is built in the open by Cris Graves, with Claude doing the typing, w
 
 The app is local-first: your project lives in your browser and in the `.profitshare.json` files you download. Nothing here changes a saved file without saying so.
 
+## 2026-12-08
+
+- **The longest files are split into smaller ones. Nothing you see or save changes.** Eleven source files were over 900 lines and ten of them are split; the two worst were the deck's runtime (2,638) and the deck editor (2,328). Each is now a short file that hands off to parts named for what they do: the slide layouts, the cards, the fitting, the colours, the slide form, the preview, the line table, the fringes panel, the day-out-of-days table, the printed call sheet, the saved-project slots. Whole pieces were moved as they were. The deck runtime was checked by drawing the same seven decks with the old runtime and the new one through 1,246 states and comparing every one. `src/engine/deckData.ts` (934 lines) is the one left: its parts share private helpers, and splitting it would mean exporting them.
+
 ## 2026-12-07
 
 - The 0.1.0 release notes now mention the tour and glossary, the release budget, the save reminder, keyboard access, and that the waterfall does not subtract release money yet.
