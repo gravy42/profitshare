@@ -6,6 +6,7 @@ The app is local-first: your project lives in your browser and in the `.profitsh
 
 ## 2026-12-07
 
+- The 0.1.0 release notes now mention the tour and glossary, the release budget, the save reminder, keyboard access, and that the waterfall does not subtract release money yet.
 - **Performers' pension and health default is 22%, not 21%.** SAG-AFTRA's rate sheet gives 22% from 9/6/2026. New budgets start at 22%; a budget you already saved keeps the rate it has, and the SAG tier tab tells you if they differ. The sample film, *Salt Flat*, now totals **$805,475.04** (it was $805,312.06), and the tests, README, release notes and fixtures all carry the new figure.
 - **Background pension and health is 21.5%, not 20.75%.** SAG-AFTRA's Low Budget rate sheet gives 21.5% for background actors from 9/6/2026, the same day performers went to 22%. It is the default on new budgets that have a background fringe; budgets already saved keep the rate they have. The sample film has no background fringe, so its total is unchanged.
 - **Theatrical Basic rates corrected to the 7/1/2026 figures: $1,283 a day and $4,456 a week.** The app had $1,321, which is the rate from 7/1/2027, and a weekly of $4,585 that matched no year. Only films over the Low Budget cap were affected; the low-budget rates were right. Source: SAG-AFTRA's 2026 Theatrical Wage Table. A test now checks Low Budget is 65% of Basic.

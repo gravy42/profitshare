@@ -1,7 +1,5 @@
 # ProfitShare 0.1.0
 
-*Draft release notes for the first tagged release. Nothing has been tagged yet.*
-
 ProfitShare is free, open-source budgeting, scheduling and profit-share modelling for independent films. Every budget line is paid up front, deferred or in points, and the deal sits as a layer over the budget, so moving one term reprices the whole film: the top sheet, the SAG-AFTRA tier check, the schedule and the points schedule. It runs in your browser with no account and no server, and your projects stay on your own computer.
 
 Use it at https://profitshare.alonegirlmovie.com/. Press *Load the sample* to look around an invented film, *Salt Flat*.
@@ -14,6 +12,7 @@ Use it at https://profitshare.alonegirlmovie.com/. Press *Load the sample* to lo
 - From scratch, with a standard feature chart of accounts and California fringes.
 - From a budget you already have: a Shamel Studio `.xlsx` export, a Movie Magic Budgeting Excel or CSV export, or any spreadsheet with the usual columns. A Movie Magic Scheduling `.sex` board can be dropped in too.
 - The sample film: an invented 12-day, 26-scene SAG feature with a 154-line budget that totals $805,475.04.
+- A six-step tour of the sample film, and a glossary on the About tab that explains the money words (waterfall, recoupment, deferred, points) in plain English.
 
 ### The deal
 
@@ -29,6 +28,7 @@ Use it at https://profitshare.alonegirlmovie.com/. Press *Load the sample* to lo
 - A top sheet over a chart of accounts you can edit, with up front, deferred and points totals side by side.
 - Each line is amount × rate with fringes on top, and a pay type you can change in place.
 - The top sheet and the full budget print, and export to Excel, CSV and PDF.
+- A release budget for what it costs to put the finished film in front of people (P&A), kept apart from the production budget and outside the SAG tier check.
 
 ### Schedule
 
@@ -67,12 +67,14 @@ Use it at https://profitshare.alonegirlmovie.com/. Press *Load the sample* to lo
 - A content security policy lets the app page talk only to itself, `api.anthropic.com` and the two Google Fonts hosts.
 - A project file that cannot be read gets a plain answer, and the parts that can be read still open.
 - If the app crashes, a screen offers to download every saved project.
+- A reminder when a project has changes you have not saved to a file, and *Download all my projects* on the start screen.
 
 ### Browsers and access
 
 - Tested on every pull request in Safari's engine (WebKit), Firefox and Chromium.
 - Light and dark. It fits a phone, where wide tables scroll inside their own box.
 - Every field and button has a name a screen reader can say.
+- The calendar and the stripboard work from the keyboard: arrow keys move between days and reorder strips.
 
 ## What it does not do yet
 
@@ -84,6 +86,7 @@ Use it at https://profitshare.alonegirlmovie.com/. Press *Load the sample* to lo
 - **No reading notes for a sent deck.** The app cannot tell you who opened one.
 - **No installable, offline version.**
 - **Built for a laptop.** It works on a phone, but budgeting is easier with room.
+- **The waterfall does not subtract release money yet.** Release spending is normally paid back before investors recoup.
 
 It is not legal, tax or financial advice. It does not replace a payroll company, a SAG-AFTRA signatory rep or an attorney. Check the numbers with them before anyone signs, and have a lawyer look before you send a deck to potential investors.
 
