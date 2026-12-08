@@ -37,7 +37,7 @@ The comment above the constant records: low-budget rates effective 7/1/2026, ris
 
 **Who publishes it:** SAG-AFTRA, in the agreements themselves and its rate sheets. SAGindie publishes plain summaries of the low-budget agreements for independent filmmakers.
 
-**Words that repeat it:** the help text on the SAG tier tab (`src/ui/SagView.tsx`), the *Rates* line on the About tab (`src/App.tsx`), and "What it is and what it is not" and "Rates and disclaimers" in `README.md`.
+**Words that repeat it:** the help text on the SAG tier tab (`src/ui/SagView.tsx`), the *Rates* line on the About tab (`src/ui/About.tsx`), and "What it is and what it is not" and "Rates and disclaimers" in `README.md`.
 
 ## 2. Overtime: how many hours a day is paid as
 
@@ -74,7 +74,7 @@ It turns a 10- or 12-hour day into paid hours for a rate that covers 8. Crew fol
 - The principals' P&H default moved from 21% to 22% on 2026-12-07, to match SAG-AFTRA's rate sheet (22% from 9/6/2026). That moved the sample film's total from $805,312.06 to $805,475.04. A budget saved before then keeps the rate it carries, and the SAG tier tab still says when a budget's rate and the tier's disagree.
 - Social Security has no wage cap in this set. The real tax stops at a yearly wage base. On a low-budget film few people reach it, but it is a known simplification.
 
-**Words that repeat it:** "Rates and disclaimers" in `README.md`, and the *Rates* line on the About tab (`src/App.tsx`).
+**Words that repeat it:** "Rates and disclaimers" in `README.md`, and the *Rates* line on the About tab (`src/ui/About.tsx`).
 
 ## 4. Minimum wages
 
