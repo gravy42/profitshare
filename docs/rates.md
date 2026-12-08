@@ -29,7 +29,7 @@ Projects people have already saved keep the rates and fringes they were saved wi
 | Ultra Low Budget (`ULB`) | $257 | none | $300,000 | $300,000 | 22% | 2026-07-01 |
 | Moderate Low Budget (`MLB`) | $449 | $1,560 | $700,000 | $1,050,000 | 22% | 2026-07-01 |
 | Low Budget (`LBA`) | $834 | $2,896 | $2,000,000 | $3,000,000 | 22% | 2026-07-01 |
-| Theatrical Basic (`BASIC`) | $1,321 | $4,585 | none | none | 22% | 2026-07-01 |
+| Theatrical Basic (`BASIC`) | $1,283 | $4,456 | none | none | 22% | 2026-07-01 |
 
 The comment above the constant records: low-budget rates effective 7/1/2026, rising 3% a year through 2030; pension and health (P&H) 22% for principals from 9/6/2026 on the low-budget agreements; sources, the SAGindie 2026 contract notice and the SAG-AFTRA Moderate Low Budget agreement text.
 

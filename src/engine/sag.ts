@@ -79,8 +79,8 @@ export const SAG_TIERS: SagTier[] = [
   {
     id: 'BASIC',
     name: 'Theatrical Basic',
-    dayRate: 1321,
-    weeklyRate: 4585,
+    dayRate: 1283,
+    weeklyRate: 4456,
     cap: null,
     dicCap: null,
     phRate: 0.22,

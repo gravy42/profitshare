@@ -6,7 +6,7 @@ import { sampleProject, PROFIT_SHARE_PRESET_MATCH } from '../data/seed';
 import budgetJson from '../data/sample-budget.json';
 import { lineFringes, lineSubtotal, topSheet, setPayType, rollupCashTotal } from './budget';
 const rollupCash = (ts: ReturnType<typeof topSheet>) => rollupCashTotal(ts.subtotal);
-import { sagReport, rerateCast, qualifyingTier } from './sag';
+import { sagReport, rerateCast, qualifyingTier, sagTier } from './sag';
 import { poolAt, waterfallReport, syncDaysFromBudget, participantPoints, totalPoints } from './waterfall';
 import {
   autoDayBreaks,
@@ -91,6 +91,13 @@ describe('SAG tiers', () => {
     expect(qualifyingTier(3_000_000, true).id).toBe('LBA');
     expect(qualifyingTier(3_000_001, true).id).toBe('BASIC');
     expect(qualifyingTier(3_500_000, true).id).toBe('BASIC');
+  });
+  it('Low Budget is 65% of Theatrical Basic for the same year, to the dollar', () => {
+    // SAG-AFTRA 2026 Theatrical Wage Table, 7/1/2026 to 6/30/2027: day performer $1,283, weekly $4,456
+    expect(sagTier('BASIC').dayRate).toBe(1283);
+    expect(sagTier('BASIC').weeklyRate).toBe(4456);
+    expect(Math.round(sagTier('BASIC').dayRate * 0.65)).toBe(sagTier('LBA').dayRate);
+    expect(Math.round(sagTier('BASIC').weeklyRate! * 0.65)).toBe(sagTier('LBA').weeklyRate);
   });
   it('counts 33 performer days in the sample and reprices them', () => {
     const r = sagReport(seed);

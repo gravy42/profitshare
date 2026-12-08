@@ -199,7 +199,7 @@ If a file from another app fails to import, open an issue and describe it. Pleas
 
 ## Rates and disclaimers
 
-- **SAG-AFTRA.** Day rates are the 7/1/2026 figures: Ultra Low $257, Moderate Low $449, Low Budget $834, Theatrical Basic $1,321. Caps are $300,000, $700,000 ($1,050,000 with DIC) and $2,000,000 ($3,000,000 with DIC). The low-budget rates rise 3% every July through 2030. Pension and health (P&H) is 22% from 9/6/2026.
+- **SAG-AFTRA.** Day rates are the 7/1/2026 figures: Ultra Low $257, Moderate Low $449, Low Budget $834, Theatrical Basic $1,283. Caps are $300,000, $700,000 ($1,050,000 with DIC) and $2,000,000 ($3,000,000 with DIC). The low-budget rates rise 3% every July through 2030. Pension and health (P&H) is 22% from 9/6/2026.
 - **Fringes.** The default California 2026 set: FICA 7.65%, FUI 0.6% and CA SUI 6.2% on the first $7,000 per line, workers' comp 4.48%, payroll fee 1.75%, SAG-AFTRA P&H 21% for principals. The SAG tier tab tells you when the budget's P&H rate and the tier's disagree. Change any of them in the Fringes panel under the top sheet.
 - **California credit.** 35% base, plus the out-of-zone, local-hire, VFX and trainee uplifts, on the first $20M of qualified spend. Sources and check dates are in `src/engine/incentives.ts`.
 
