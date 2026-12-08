@@ -87,6 +87,10 @@ describe('SAG tiers', () => {
     expect(qualifyingTier(1_000_000, true).id).toBe('MLB');
     expect(qualifyingTier(2_500_000, false).id).toBe('BASIC');
     expect(qualifyingTier(2_500_000, true).id).toBe('LBA');
+    // Low Budget stops at $3,000,000 with Diversity in Casting (agreement rev. 2/1/2020), not the older $3,750,000
+    expect(qualifyingTier(3_000_000, true).id).toBe('LBA');
+    expect(qualifyingTier(3_000_001, true).id).toBe('BASIC');
+    expect(qualifyingTier(3_500_000, true).id).toBe('BASIC');
   });
   it('counts 33 performer days in the sample and reprices them', () => {
     const r = sagReport(seed);

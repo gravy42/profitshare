@@ -28,6 +28,7 @@ import { money, PAY_LABEL } from './format';
 import { weeklyWageLines, weeksToDays } from '../engine/sag';
 import { BudgetReport, PrintPortal, TopSheetReport } from './print';
 import { BudgetExport, BUDGET_EXPORT_HELP } from './BudgetExport';
+import { ReleaseBudget } from './ReleaseBudget';
 
 const PAY: PayType[] = ['cash', 'deferred', 'points'];
 const UNITS = ['-', 'DAY', 'WEEK', 'HOUR', 'ALLOW', 'ITEM', 'MONTH', 'FLAT', 'FEET', 'MILE'];
@@ -440,6 +441,7 @@ export function TopSheetView({
           </tbody>
         </table>
       </div>
+      <ReleaseBudget project={rawP} setProject={setProject} productionBudget={ts.cashBudget} />
       <FringesPanel project={rawP} setProject={setProject} />
       {printing === 'top' && (
         <PrintPortal title={`${project.name} · Top sheet`} onDone={() => setPrinting(null)}>

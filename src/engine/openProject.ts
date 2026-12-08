@@ -535,6 +535,13 @@ const SHOOT_LOCATION: Shape = {
   minWage: must(num),
 };
 
+/** A release budget line. An amount below zero or past a trillion is not a cost anyone typed. */
+const RELEASE_LINE: Shape = {
+  id: must(str),
+  label: text,
+  amount: must(v => num(v) && (v as number) >= 0 && (v as number) < 1e12),
+};
+
 const CAL_EVENT: Shape = {
   id: must(str),
   date: must(ymdStr),
@@ -782,6 +789,7 @@ const LOOSE: {
   { key: 'deal', label: 'the deal terms', read: partOrNone(readDeal) },
   { key: 'incentives', label: 'the incentives', read: partOrNone(readIncentives) },
   { key: 'locations', label: 'the shoot locations', read: listOrNone(SHOOT_LOCATION) },
+  { key: 'release', label: 'the release budget', read: listOrNone(RELEASE_LINE) },
   { key: 'calendar', label: 'the calendar', read: partOrNone(readCalendar) },
   { key: 'pitch', label: 'the pitch', read: partOrNone(readPitch) },
   { key: 'callSheets', label: 'the call sheets', read: partOrNone(readCallSheets) },

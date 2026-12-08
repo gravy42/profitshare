@@ -41,7 +41,7 @@ export const sagRatesNotice = (today: Date = new Date()): string | null =>
     : null;
 
 /** SAG-AFTRA theatrical minimums. Low-budget rates effective 7/1/2026 (3 %/yr through 2030).
- *  Caps: ULB ≤ $300K, MLB ≤ $700K (DIC → $1.05M), LBA ≤ $2M (DIC → $3.75M). Basic Agreement above that.
+ *  Caps: ULB ≤ $300K, MLB ≤ $700K (DIC → $1.05M), LBA ≤ $2M (DIC → $3M, agreement rev. 2/1/2020; it was $2.5M and $3.75M before that). Basic Agreement above that.
  *  P&H: 22 % for principals from 9/6/2026 on low-budget agreements.
  *  Sources: sagindie.org 2026 contract notice; SAG-AFTRA MLB agreement text.
  *  Check sagaftra.org before you sign anything; these numbers move every July. */
@@ -72,7 +72,7 @@ export const SAG_TIERS: SagTier[] = [
     dayRate: 834,
     weeklyRate: 2896,
     cap: 2_000_000,
-    dicCap: 3_750_000,
+    dicCap: 3_000_000,
     phRate: 0.22,
     effective: SAG_RATES.asOf,
   },

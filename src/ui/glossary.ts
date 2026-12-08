@@ -338,6 +338,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     text: 'What is left of net proceeds once deferred pay is paid and investors have recouped. Agreements define it at length and not all alike. ProfitShare has no line with this name: it is the money divided by Pool share after recoup, with the rest going to investors.',
   },
   {
+    id: 'p-and-a',
+    term: 'P&A (release budget)',
+    find: ['prints and advertising', 'release budget', 'marketing budget', 'distribution budget'],
+    group: 'backend',
+    see: ['recoupment', 'net-proceeds'],
+    text: 'Prints and advertising: what it costs to release a finished film, such as a theatrical booker, theater costs, a trailer, ads and delivery to on-demand platforms. It is a budget of its own, apart from the cost of making the film, and it is normally paid back from revenue before investors recoup. ProfitShare keeps it under the Top sheet as the Release budget.',
+  },
+  {
     id: 'pari-passu',
     term: 'Pari passu',
     group: 'backend',

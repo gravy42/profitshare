@@ -480,6 +480,23 @@ try {
     await chooser.setFiles(files);
   };
   const raise = async () => (await page.locator('header .kpi span').first().innerText()).replace(/\s+/g, ' ').trim();
+  await step('budget: a release budget adds up on its own and leaves the budget to raise alone', async () => {
+    await page.locator('header').getByRole('button', { name: 'Open', exact: true }).waitFor({ timeout: 5000 });
+    await startScreen();
+    await page.getByRole('button', { name: 'Load the sample' }).click();
+    await page.getByRole('button', { name: 'Top sheet & budget', exact: true }).click();
+    const before = await raise();
+    const panel = page.locator('details', { has: page.getByRole('heading', { name: 'Release budget' }) });
+    await panel.locator('summary').click();
+    await panel.getByRole('button', { name: 'Start with the usual lines' }).click();
+    await panel.getByLabel(/^Release line 1, amount/).fill('40000');
+    await panel.getByLabel(/^Release line 4, amount/).fill('85000');
+    const total = panel.locator('tr.total', { hasText: 'Release budget' });
+    await total.waitFor({ timeout: 5000 });
+    need(/125,000/.test(await total.innerText()), `the release lines do not add up: ${await total.innerText()}`);
+    need((await raise()) === before, `the budget to raise moved from ${before} to ${await raise()}`);
+    await shot('08-release-budget');
+  });
   await step('budget: a deal-set line shows its pay as fixed and leads to the Deal tab', async () => {
     await page.locator('header').getByRole('button', { name: 'Open', exact: true }).waitFor({ timeout: 5000 });
     await startScreen();

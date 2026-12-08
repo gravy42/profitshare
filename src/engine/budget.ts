@@ -1,4 +1,4 @@
-import type { Account, Category, FringeDef, LineItem, PayType, Project, Section } from './types';
+import type { Account, Category, FringeDef, LineItem, PayType, Project, ReleaseLine, Section } from './types';
 
 export const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -370,4 +370,34 @@ export function foldMemoLines(p: Project, accountId?: string): Project {
     return [add ? { ...l, notes: [l.notes, ...add].filter(Boolean).join(', ') } : l];
   });
   return { ...p, lines };
+}
+
+// ---------- release budget ----------
+
+/** The lines a release budget usually has, for someone starting from nothing. Amounts are theirs to fill in. */
+export const RELEASE_STARTER = [
+  'Theatrical booker',
+  'Theater costs and screening fees',
+  'Trailer, poster and key art',
+  'Paid advertising',
+  'Publicity',
+  'Travel for screenings and Q&As',
+  'Delivery to on-demand platforms',
+];
+
+export const releaseLines = (p: Project): ReleaseLine[] => p.release ?? [];
+export const releaseTotal = (p: Project): number =>
+  round2(releaseLines(p).reduce((sum, l) => sum + (l.amount || 0), 0));
+
+export function addReleaseLine(p: Project, label = '', amount = 0): Project {
+  return { ...p, release: [...releaseLines(p), { id: newId('rel'), label, amount }] };
+}
+export function updateReleaseLine(p: Project, id: string, patch: Partial<Omit<ReleaseLine, 'id'>>): Project {
+  return { ...p, release: releaseLines(p).map(l => (l.id === id ? { ...l, ...patch } : l)) };
+}
+export function removeReleaseLine(p: Project, id: string): Project {
+  return { ...p, release: releaseLines(p).filter(l => l.id !== id) };
+}
+export function startReleaseBudget(p: Project): Project {
+  return RELEASE_STARTER.reduce((q, label) => addReleaseLine(q, label), p);
 }

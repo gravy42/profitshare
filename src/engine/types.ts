@@ -176,6 +176,14 @@ export interface ShootLocation {
   minWage: number; // local minimum wage, $/hour
 }
 
+/** One line of the release budget (often called P&A): a theatrical booker, ads, deliverables. It is money spent after
+ *  the film is finished, so it is not in the budget to raise, the SAG tier check or the incentives. */
+export interface ReleaseLine {
+  id: string;
+  label: string;
+  amount: number;
+}
+
 /** Production incentives the film may qualify for. Each is a toggle; the money they bring back reduces what
  *  investors have to put in (and recoup), the way grants do. */
 export interface Incentives {
@@ -457,6 +465,7 @@ export interface Project {
   board: Board;
   deal?: Deal;
   incentives?: Incentives;
+  release?: ReleaseLine[]; // what it costs to release the finished film; kept apart from the production budget
   locations?: ShootLocation[]; // where the shoot days are; empty = one place, the percentages typed on the Incentives tab stand
   calendar?: Calendar;
   pitch?: Pitch;

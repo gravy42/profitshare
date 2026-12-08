@@ -4,6 +4,11 @@ ProfitShare is built in the open by Cris Graves, with Claude doing the typing, w
 
 The app is local-first: your project lives in your browser and in the `.profitshare.json` files you download. Nothing here changes a saved file without saying so.
 
+## 2026-12-07
+
+- **SAG Low Budget cap with Diversity in Casting is $3,000,000, not $3,750,000.** The app carried the figure from before the agreement's 2/1/2020 revision, when the caps were $2.5 million and $3.75 million. A film between $3 million and $3.75 million was shown as Low Budget when it is Theatrical Basic. Source: SAG-AFTRA's Low Budget Theatrical Agreement (rev. 02.01.2020), section 3, and its Low Budget page.
+- **A release budget, kept apart.** Under the Top sheet there is now a Release budget for what it costs to put the finished film in front of people (P&A): a booker, theater costs, a trailer, ads, delivery. It has its own total and a "budget to raise plus release" line. It does not change the budget to raise, the SAG tier check or the incentives, and the waterfall does not take it off yet. It is saved in the project file; older files open as before. The glossary has an entry for P&A.
+
 ## 2026-11-19
 
 Work done overnight from the audit's "soon after launch" list.

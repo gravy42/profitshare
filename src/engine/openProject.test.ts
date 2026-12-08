@@ -217,6 +217,7 @@ describe('a good file comes back exactly as it was', () => {
     f.notes = 'Salt Flat, draft 2';
     f.deal = withDeal(sampleProject()).deal;
     f.locations = [{ id: 'loc_1', name: 'Wendover', days: 7, outsideLaZone: true, minWage: 16.5 }];
+    f.release = [{ id: 'rel_1', label: 'Theatrical booker', amount: 12000 }];
     f.calendar = {
       ...defaultCalendar(f as Project),
       from: '2027-03',
@@ -339,6 +340,7 @@ describe('a part with defaults that cannot be read is reset, and the rest opens'
       ['deal', 'cash', 'the deal terms'],
       ['incentives', [], 'the incentives'],
       ['locations', 'Wendover', 'the shoot locations'],
+      ['release', 5, 'the release budget'],
       ['calendar', 7, 'the calendar'],
       ['pitch', 'x', 'the pitch'],
       ['callSheets', [1], 'the call sheets'],
