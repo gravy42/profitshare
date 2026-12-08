@@ -62,7 +62,7 @@ It turns a 10- or 12-hour day into paid hours for a rate that covers 8. Crew fol
 | Workers' compensation (`WC (CA)`) | 4.48% | none | Not a published rate: it comes from the payroll company or insurer |
 | Payroll service fee (`PAYROLL FEE`) | 1.75% | none | Not a published rate: it is the payroll company's quote |
 | SAG-AFTRA P&H, principals (`SAG AFTRA`) | 21% | none | SAG-AFTRA, and the SAG-AFTRA health and pension plans |
-| SAG-AFTRA P&H, background (`SAG AFTRA BG`) | 20.75% | none | The same |
+| SAG-AFTRA P&H, background (`SAG AFTRA BG`) | 21.5% | none | The same |
 | Payroll fee, SAG background (`PAYROLL FEE SAG BG`) | 1.75% | none | The payroll company's quote |
 
 **Effective date, as the code states it:** the year in the constant's name, 2026. The comment says the set was fitted to a Shamel Studio export's own sums. No day is given.
