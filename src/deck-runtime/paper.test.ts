@@ -2,7 +2,7 @@
 // Papers: the word a deck says a card is drawn with, how a mixed slide deals them, the edges worked out for a torn
 // or hand-cut sheet, the colours a paper is drawn in (and that its words can be read on every one of them), and
 // what the runtime builds for each. Nothing here is a picture: a paper is empty elements the stylesheet shapes.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { DeckData, PaperShade, PaperStyle } from './data';
@@ -37,7 +37,11 @@ import {
 import type { DeckHandle } from './runtime';
 
 const css = readFileSync(resolve(process.cwd(), 'src/deck-runtime/deck.css'), 'utf8');
-const runtimeSrc = readFileSync(resolve(process.cwd(), 'src/deck-runtime/runtime.ts'), 'utf8');
+const runtimeDir = resolve(process.cwd(), 'src/deck-runtime');
+const runtimeSrc = readdirSync(runtimeDir) // the runtime and every file it is made of
+  .filter(f => /\.ts$/.test(f) && !/\.(test|d)\.ts$/.test(f))
+  .map(f => readFileSync(resolve(runtimeDir, f), 'utf8'))
+  .join('\n');
 const GONE = ['psd-hang', 'psd-rope', 'psd-pinned', 'psd-rail', 'psd-hang-mark', 'psd-peg', 'psd-clip']; // the classes of the look that was taken out
 const HOSTILE: unknown[] = [
   null,

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
@@ -757,7 +757,33 @@ describe('what the runtime may import', () => {
     expect('const d = await import(`../ui/${x}`);').toMatch(/\bimport\s*\(/);
   });
   const allowed: Record<string, string[]> = {
-    'runtime.ts': ['../engine/pathMath', './data', './format', './fonts', './motion', './paper'],
+    'runtime.ts': [
+      '../engine/pathMath',
+      './data',
+      './format',
+      './fonts',
+      './motion',
+      './paper',
+      './parts',
+      './read',
+      './color',
+      './veil',
+      './faces',
+      './cards',
+      './layouts',
+      './fit',
+      './counts',
+    ],
+    // the parts the mount is made of: each names only its neighbours here and the pure math
+    'parts.ts': [], // the shapes the parts pass around
+    'read.ts': ['../engine/pathMath', './data'], // what a deck's file says, read without trusting it
+    'color.ts': ['./data', './paper', './read'],
+    'veil.ts': ['./color', './read'],
+    'faces.ts': ['./fonts', './read'],
+    'cards.ts': ['./color', './data', './paper', './parts', './read'],
+    'layouts.ts': ['../engine/pathMath', './data', './format', './parts', './read'],
+    'fit.ts': ['./parts', './read', './veil'],
+    'counts.ts': ['./parts'],
     'motion.ts': ['./data'], // the movement vocabulary: types only come in
     'paper.ts': ['./data'], // the papers' vocabulary and the arithmetic of their edges: types only come in
     'format.ts': [],
@@ -766,6 +792,10 @@ describe('what the runtime may import', () => {
     'exportHtml.ts': ['./data', './fonts', './hash'], // the page a deck is sent as: text in, text out
     'hash.ts': [],
   };
+  it('every source file beside the runtime is on that list, so a new one cannot go unchecked', () => {
+    const sources = readdirSync(here).filter(f => /\.ts$/.test(f) && !/\.(test|d)\.ts$/.test(f));
+    expect(sources.sort()).toEqual(Object.keys(allowed).sort());
+  });
   for (const file of Object.keys(allowed)) {
     it(`${file} imports only its neighbours and the pure math modules`, () => {
       const src = readFileSync(resolve(here, file), 'utf8');
