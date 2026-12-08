@@ -61,7 +61,7 @@ It turns a 10- or 12-hour day into paid hours for a rate that covers 8. Crew fol
 | California unemployment (`SUI (CA)`) | 6.2% | $7,000 | California Employment Development Department. The rate is set per employer, so this is a default |
 | Workers' compensation (`WC (CA)`) | 4.48% | none | Not a published rate: it comes from the payroll company or insurer |
 | Payroll service fee (`PAYROLL FEE`) | 1.75% | none | Not a published rate: it is the payroll company's quote |
-| SAG-AFTRA P&H, principals (`SAG AFTRA`) | 21% | none | SAG-AFTRA, and the SAG-AFTRA health and pension plans |
+| SAG-AFTRA P&H, principals (`SAG AFTRA`) | 22% | none | SAG-AFTRA, and the SAG-AFTRA health and pension plans |
 | SAG-AFTRA P&H, background (`SAG AFTRA BG`) | 21.5% | none | The same |
 | Payroll fee, SAG background (`PAYROLL FEE SAG BG`) | 1.75% | none | The payroll company's quote |
 
@@ -71,7 +71,7 @@ It turns a 10- or 12-hour day into paid hours for a rate that covers 8. Crew fol
 
 **Two things to know before the next check:**
 
-- The principals' P&H default here is 21%, while `SAG_TIERS` says 22% from 9/6/2026. The SAG tier tab tells the person when the two disagree, and `README.md` describes both. Decide at the next check whether the default should move to 22%. Moving it changes the sample film's total.
+- The principals' P&H default moved from 21% to 22% on 2026-12-07, to match SAG-AFTRA's rate sheet (22% from 9/6/2026). That moved the sample film's total from $805,312.06 to $805,475.04. A budget saved before then keeps the rate it carries, and the SAG tier tab still says when a budget's rate and the tier's disagree.
 - Social Security has no wage cap in this set. The real tax stops at a yearly wage base. On a low-budget film few people reach it, but it is a known simplification.
 
 **Words that repeat it:** "Rates and disclaimers" in `README.md`, and the *Rates* line on the About tab (`src/App.tsx`).

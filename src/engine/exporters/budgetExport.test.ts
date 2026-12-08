@@ -1,5 +1,5 @@
 // The budget taken out of the app three ways, each held to the app's own figures. The sample film (SALT FLAT) is the
-// fixture: its budget to raise is $805,312.06, the figure the README and the other tests quote.
+// fixture: its budget to raise is $805,475.04, the figure the README and the other tests quote.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as XLSX from 'xlsx';
@@ -24,7 +24,7 @@ import {
   csvField,
 } from './budgetExport';
 
-const SAMPLE_TOTAL = 805_312.06;
+const SAMPLE_TOTAL = 805_475.04;
 const sample = applyDeal(sampleProject());
 const ts = topSheet(sample);
 const DATE = new Date(2030, 8, 1);
@@ -74,7 +74,7 @@ function imported(
 }
 
 describe('the sample film is what the tests think it is', () => {
-  it('has a budget to raise of $805,312.06', () => {
+  it('has a budget to raise of $805,475.04', () => {
     expect(ts.cashBudget).toBe(SAMPLE_TOTAL);
   });
 });
@@ -293,8 +293,8 @@ describe('the CSV', () => {
     expect(csv.endsWith('\r\n')).toBe(true);
     expect(grid[0]).toEqual([...BUDGET_COLUMNS]);
     expect(grid.slice(1).filter(r => r[col('Account')] !== '')).toHaveLength(sample.lines.length);
-    expect(grid.find(r => r[col('Description')] === 'Budget to raise')![col('Total')]).toBe('805312.06');
-    expect(csv).toContain(',Budget to raise,,,,,,,,,805312.06,');
+    expect(grid.find(r => r[col('Description')] === 'Budget to raise')![col('Total')]).toBe('805475.04');
+    expect(csv).toContain(',Budget to raise,,,,,,,,,805475.04,');
   });
 
   it('round trip: the sample exported and imported into a new project has the same lines and the same total', () => {
@@ -460,7 +460,7 @@ describe('the PDF', () => {
         expect(pages[0]).toContain(c.category.name);
         expect(pages[0]).toContain(usd(round2(c.cash + c.cashFringes)));
       }
-    expect(pages[0]).toContain('Budget to raise (up front) | $805,312.06');
+    expect(pages[0]).toContain('Budget to raise (up front) | $805,475.04');
     expect(pages[0]).toContain(`Contingency 10% | ${usd(ts.contingency)}`);
     expect(pages[0]).toContain(`Total production cost (SAG measures this) | ${usd(ts.totalProductionCost)}`);
     // the full budget: every line with money on it, and the totals again at the end
@@ -468,7 +468,7 @@ describe('the PDF', () => {
     const withMoney = budgetLines(sample).filter(x => x.subtotal !== 0);
     for (const x of withMoney) expect(rest).toContain(usd(x.total));
     expect(rest.split(' | ').filter(t => t === 'Acct')).toHaveLength(pages.length - 1); // the column headings on every budget page
-    expect(pages[pages.length - 1]).toContain('Budget to raise (up front) | $805,312.06');
+    expect(pages[pages.length - 1]).toContain('Budget to raise (up front) | $805,475.04');
   }, 30000);
 
   it('does not stop at letters the standard faces lack, or at very long words', async () => {
@@ -484,7 +484,7 @@ describe('the PDF', () => {
     const bytes = await budgetPdf(odd, { date: DATE });
     const pages = await pagesText(bytes);
     expect(pages[0]).toContain('???? ? Flat “quoted” — Žofka · v2 ?'); // Cyrillic and Japanese have no stand-in; the rest is in the face
-    expect(pages.join(' ')).toContain('$805,312.06');
+    expect(pages.join(' ')).toContain('$805,475.04');
   }, 30000);
 
   const noto = async () => ({
@@ -511,7 +511,7 @@ describe('the PDF', () => {
     expect(pages[0]).toContain('Соль Flat Ελλάδα · Nguyễn Łukasz');
     // Japanese and Hebrew are in neither face: they still print as question marks, and nothing else is lost
     expect(pages.join(' ')).toContain('Żaneta Đặng Ярослава ? ????');
-    expect(pages[0]).toContain('Budget to raise (up front) | $805,312.06');
+    expect(pages[0]).toContain('Budget to raise (up front) | $805,475.04');
     // only the letters used go into the file: far smaller than the two font files
     expect(bytes.length).toBeLessThan(400_000);
     const names = (await PDFDocument.load(bytes)).context

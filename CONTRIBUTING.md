@@ -30,7 +30,7 @@ It prints one line per step and writes screenshots to `browsers-out/`.
 ## The rules that matter
 
 - **An engine change needs a test.** Everything under `src/engine/` is plain TypeScript with tests beside it. If you change how a number is worked out, add or change a test that shows it.
-- **The sample must still add up.** The sample film, *Salt Flat*, totals **$805,312.06**, and the tests fail if it does not. It must also still go out and come back through the importers unchanged. If your change is meant to move that total, say so in the pull request and explain why.
+- **The sample must still add up.** The sample film, *Salt Flat*, totals **$805,475.04**, and the tests fail if it does not. It must also still go out and come back through the importers unchanged. If your change is meant to move that total, say so in the pull request and explain why.
 - **Only invented names and content.** No real people, real budgets, real scripts or real photos, in code, tests, fixtures or screenshots. The sample film and people such as "Ada Example" are there to be used.
 - **No dependency of unclear licence.** Prefer what is already installed. If you do need a new package, name its licence in the pull request.
 - **The app fetches nothing new from the network.** Today it contacts `api.anthropic.com` when a person presses an AI button with their own key, and Google Fonts after they agree, and nothing else. The content security policy in `tools/csp.mjs` enforces this, and the walk fails on any violation. Tests never call a live AI model.

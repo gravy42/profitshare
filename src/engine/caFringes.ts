@@ -10,7 +10,7 @@ export const CA_FRINGES_2026: FringeDef[] = [
   { id: 'SUI (CA)', name: 'SUI (CA)', rate: 0.062, cap: 7000 },
   { id: 'WC (CA)', name: 'Workers Comp (CA)', rate: 0.0448, cap: null },
   { id: 'PAYROLL FEE', name: 'Payroll service fee', rate: 0.0175, cap: null },
-  { id: 'SAG AFTRA', name: 'SAG-AFTRA P&H (principals)', rate: 0.21, cap: null },
+  { id: 'SAG AFTRA', name: 'SAG-AFTRA P&H (principals)', rate: 0.22, cap: null },
   { id: 'SAG AFTRA BG', name: 'SAG-AFTRA P&H (background)', rate: 0.215, cap: null },
   { id: 'PAYROLL FEE SAG BG', name: 'Payroll fee (SAG background)', rate: 0.0175, cap: null },
 ];

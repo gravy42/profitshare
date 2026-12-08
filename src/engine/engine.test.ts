@@ -47,7 +47,7 @@ describe('budget engine', () => {
     expect(seed.lines.length).toBe(154);
     expect(ts.subtotal.cash + ts.subtotal.cashFringes).toBeCloseTo(t.subtotal, 2);
     expect(ts.contingency).toBeCloseTo(t.contingency, 2);
-    expect(ts.cashBudget).toBeCloseTo(805_312.06, 2);
+    expect(ts.cashBudget).toBeCloseTo(805_475.04, 2);
     expect(ts.deferredTotal).toBe(0);
   });
   it('caps FUI and SUI at the first $7,000 of wages per line', () => {
@@ -67,7 +67,7 @@ describe('budget engine', () => {
     for (const l of p.lines) if (PROFIT_SHARE_PRESET_MATCH(l)) p = setPayType(p, l.id, 'points');
     const ts = topSheet(p);
     expect(ts.pointsValue).toBe(105_000); // two producer fees, the script, the star allowance
-    expect(ts.cashBudget).toBeCloseTo(689_812.06, 2);
+    expect(ts.cashBudget).toBeCloseTo(689_975.04, 2);
     expect(sagReport(seed).qualifying.id).toBe('LBA');
     expect(sagReport(p).qualifying.id).toBe('MLB');
   });
@@ -242,7 +242,7 @@ describe('importers', () => {
     expect(imp.lines.length).toBe(154);
     expect(imp.accounts.length).toBe(seed.accounts.length);
     expect(imp.shootDays).toBe(12);
-    expect(imp.reported.grandTotal).toBeCloseTo(805_312.06, 2);
+    expect(imp.reported.grandTotal).toBeCloseTo(805_475.04, 2);
     const p = { ...seed, categories: imp.categories, accounts: imp.accounts, fringes: imp.fringes, lines: imp.lines };
     expect(topSheet(p).cashBudget).toBeCloseTo(imp.reported.grandTotal!, 2);
   });

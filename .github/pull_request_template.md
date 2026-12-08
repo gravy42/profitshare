@@ -13,7 +13,7 @@ See [CONTRIBUTING.md](https://github.com/gravy42/profitshare/blob/main/CONTRIBUT
 - [ ] `npx tsc --noEmit -p .` is clean, and `npm test` passes
 - [ ] `npm run build`, then `npm run browsers`, passes
 - [ ] An engine change has a test
-- [ ] The sample budget still totals $805,312.06 (or this pull request says why it moved)
+- [ ] The sample budget still totals $805,475.04 (or this pull request says why it moved)
 - [ ] Only invented names and content: no real people, budgets, scripts or photos
 - [ ] No new dependency, or its licence is named above
 - [ ] The app fetches nothing new from the network, and the content security policy still passes

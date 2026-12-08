@@ -214,8 +214,8 @@ describe('what the steps say about the sample is true', () => {
     const end = read(withFees).sag;
     expect(end.fits).toBe(false);
     expect(end.headroom).toBeGreaterThan(start.headroom); // both negative: less far over
-    expect(-start.headroom).toBeCloseTo(105312.06, 1);
-    expect(-end.headroom).toBeCloseTo(20612.06, 1); // the figures docs/guide-draft-notes.md quotes
+    expect(-start.headroom).toBeCloseTo(105475.04, 1);
+    expect(-end.headroom).toBeCloseTo(20775.04, 1); // the figures docs/guide-draft-notes.md quotes
     expect(PRESET_GROUPS.producers.label).toMatch(/^Producer fees/);
   });
 

@@ -200,7 +200,7 @@ If a file from another app fails to import, open an issue and describe it. Pleas
 ## Rates and disclaimers
 
 - **SAG-AFTRA.** Day rates are the 7/1/2026 figures: Ultra Low $257, Moderate Low $449, Low Budget $834, Theatrical Basic $1,283. Caps are $300,000, $700,000 ($1,050,000 with DIC) and $2,000,000 ($3,000,000 with DIC). The low-budget rates rise 3% every July through 2030. Pension and health (P&H) is 22% from 9/6/2026.
-- **Fringes.** The default California 2026 set: FICA 7.65%, FUI 0.6% and CA SUI 6.2% on the first $7,000 per line, workers' comp 4.48%, payroll fee 1.75%, SAG-AFTRA P&H 21% for principals. The SAG tier tab tells you when the budget's P&H rate and the tier's disagree. Change any of them in the Fringes panel under the top sheet.
+- **Fringes.** The default California 2026 set: FICA 7.65%, FUI 0.6% and CA SUI 6.2% on the first $7,000 per line, workers' comp 4.48%, payroll fee 1.75%, SAG-AFTRA P&H 22% for principals and 21.5% for background. The SAG tier tab tells you when the budget's P&H rate and the tier's disagree. Change any of them in the Fringes panel under the top sheet.
 - **California credit.** 35% base, plus the out-of-zone, local-hire, VFX and trainee uplifts, on the first $20M of qualified spend. Sources and check dates are in `src/engine/incentives.ts`.
 
 These numbers move. None of this is legal, tax or financial advice. Check the numbers with your payroll company, your SAG-AFTRA signatory rep and your attorney before anyone signs.
@@ -215,7 +215,7 @@ Not built yet:
 
 ## Contributing
 
-[CHANGELOG.md](CHANGELOG.md) is kept by day, newest first, so you can see what changed and why before you start. Issues and pull requests are welcome. Engine changes need a test; the sample budget must still total $805,312.06 and round-trip through the importers.
+[CHANGELOG.md](CHANGELOG.md) is kept by day, newest first, so you can see what changed and why before you start. Issues and pull requests are welcome. Engine changes need a test; the sample budget must still total $805,475.04 and round-trip through the importers.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has how to run the checks and the rules a change has to keep. [SECURITY.md](SECURITY.md) says how to report a security problem privately. [docs/file-format.md](docs/file-format.md) covers the project file and the rule for changing it, and [docs/rates.md](docs/rates.md) lists every rate and dated rule to check each year.
 

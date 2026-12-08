@@ -94,7 +94,7 @@ Ask your attorney about these first. In each, the glossary says what the app doe
   a fold would hide the words from the browser's own find-in-page and from links.
 - **The tour is a corner panel, not an overlay.** Nothing is dimmed or locked. "Take me there" switches tab and
   rings the part of the page the step is about for a few seconds. "Tuck away" folds the panel to one line.
-- **Step 4 leaves the sample over its cap.** Composer and producer fees to points bring it from $105,312 over to
-  $20,612 over. I thought an honest "closer, still over" taught more than a rigged fix; change it if you disagree.
+- **Step 4 leaves the sample over its cap.** Composer and producer fees to points bring it from $105,475 over to
+  $20,775 over. I thought an honest "closer, still over" taught more than a rigged fix; change it if you disagree.
 - The tour's claims about the sample are pinned by tests (`src/ui/tour.test.ts`), so a change to the sample that
   makes a step untrue will fail a test, not mislead a newcomer.

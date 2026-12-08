@@ -13,7 +13,7 @@ Use it at https://profitshare.alonegirlmovie.com/. Press *Load the sample* to lo
 - From a script: a Final Draft `.fdx`, Fountain, plain text, or a PDF with real text in it. The app breaks it into scenes, schedules it at your pages per day and draws a first budget, with every line saying how it was sized.
 - From scratch, with a standard feature chart of accounts and California fringes.
 - From a budget you already have: a Shamel Studio `.xlsx` export, a Movie Magic Budgeting Excel or CSV export, or any spreadsheet with the usual columns. A Movie Magic Scheduling `.sex` board can be dropped in too.
-- The sample film: an invented 12-day, 26-scene SAG feature with a 154-line budget that totals $805,312.06.
+- The sample film: an invented 12-day, 26-scene SAG feature with a 154-line budget that totals $805,475.04.
 
 ### The deal
 

@@ -188,7 +188,7 @@ try {
         `the ${label} file does not start with ${starts}`,
       );
       if (ext === 'csv')
-        need(bytes.toString('utf8').includes('805312.06'), 'the CSV does not carry the budget to raise, 805312.06');
+        need(bytes.toString('utf8').includes('805475.04'), 'the CSV does not carry the budget to raise, 805475.04');
       if (ext === 'pdf')
         need(
           (await (await PDFDocument.load(bytes)).getPageCount()) > 1,

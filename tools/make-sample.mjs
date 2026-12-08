@@ -356,7 +356,7 @@ const FR = {
   'SUI (CA)': [0.062, 7000],
   'WC (CA)': [0.0448, null],
   'PAYROLL FEE': [0.0175, null],
-  'SAG AFTRA': [0.21, null],
+  'SAG AFTRA': [0.22, null],
 };
 const r2 = x => Math.round(x * 100) / 100;
 const sub = l => r2(l.amount * l.rate * l.multiplier);
