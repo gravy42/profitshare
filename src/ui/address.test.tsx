@@ -10,7 +10,7 @@ import { buildSheet, withCallSheets } from '../engine/callsheet';
 import { defaultDesign, newComp, withPitch } from '../engine/pitch';
 import type { PitchDesign, Project } from '../engine/types';
 import { isEmbeddedImage, webLink } from './address';
-import { CallSheetPage } from './CallSheetsView';
+import { CallSheetPage } from './CallSheetPage';
 import { DesignPanel } from './PitchExtras';
 import { PitchView } from './PitchView';
 
